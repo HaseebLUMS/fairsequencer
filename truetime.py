@@ -12,8 +12,10 @@ LOG = False
 def truetime(messages: List[Message], dists: List[Distribution], EDGE_THRESH: float) -> List[List[int]]:
     time_intervals = []
     for idx, (msg, dist) in enumerate(zip(messages, dists)):
-        time_intervals.append((msg.ts - 3 * dist.stddev, msg.ts + 3 * dist.stddev, idx))
+        time_intervals.append((msg.ts, msg.ts, idx))
+        # time_intervals.append((msg.ts - 3 * dist.stddev, msg.ts + 3 * dist.stddev, idx))
 
+    print("For experiment, truetime is just sorting by time")
     # sort time intervals by start time
     time_intervals.sort(key=lambda x: x[0])
 
